@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)https://ledsc4in.vercel.app/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sitio informativo y educativo. Información del anunciante y avisos importantes.">
+  <meta name="robots" content="index, follow">
+  <title>Información del Anunciante | Proyecto Educativo</title>
+  <style>
+    /* ============ VARIABLES ============ */
+    :root {
+      --negro: #0d0d0d;
+      --carbon: #1a1a1a;
+      --grafito: #2b2b2b;
+      --gris-oscuro: #3d3d3d;
+      --gris-medio: #7a7a7a;
+      --gris-claro: #e6e6e6;
+      --blanco: #ffffff;
+      --acento: #c9a227;      /* dorado sobrio */
+      --acento-suave: #f5efd6;
+      --alerta: #b45309;
+      --alerta-fondo: #fff8ec;
+    }
+
+    /* ============ RESET ============ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--carbon);
+      background-color: var(--blanco);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ HEADER FIJO ============ */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background-color: rgba(13, 13, 13, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--blanco);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    .marca .punto {
+      width: 10px;
+      height: 10px;
+      background-color: var(--acento);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav a {
+      color: var(--gris-claro);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--acento);
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(13,13,13,0.92) 0%, rgba(43,43,43,0.88) 60%, rgba(13,13,13,0.95) 100%),
+        repeating-linear-gradient(45deg, #1a1a1a 0px, #1a1a1a 2px, #222 2px, #222 4px);
+      color: var(--blanco);
+      padding: 8rem 2rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(201,162,39,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .hero .etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--acento);
+      border: 1px solid rgba(201,162,39,0.5);
+      padding: 0.45rem 1.1rem;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 strong {
+      font-weight: 700;
+      color: var(--acento);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #cfcfcf;
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .linea-acento {
+      width: 60px;
+      height: 2px;
+      background-color: var(--acento);
+      margin: 2rem auto 0;
+    }
+
+    /* ============ CONTENEDOR GENERAL ============ */
+    .contenedor {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .seccion-oscura {
+      background-color: var(--carbon);
+      color: var(--blanco);
+    }
+
+    .seccion-clara {
+      background-color: var(--blanco);
+      color: var(--carbon);
+    }
+
+    .seccion-gris {
+      background-color: #f4f4f4;
+      color: var(--carbon);
+    }
+
+    /* ============ TÍTULOS DE SECCIÓN ============ */
+    .titulo-seccion {
+      margin-bottom: 3rem;
+      max-width: 720px;
+    }
+
+    .titulo-seccion .num {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .titulo-seccion h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .seccion-oscura .titulo-seccion h2 {
+      color: var(--blanco);
+    }
+
+    .titulo-seccion h2 strong {
+      font-weight: 700;
+    }
+
+    .titulo-seccion .descripcion {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--gris-medio);
+      font-weight: 300;
+    }
+
+    .seccion-oscura .titulo-seccion .descripcion {
+      color: #a8a8a8;
+    }
+
+    /* ============ GRID DE FICHA ============ */
+    .grid-ficha {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .tarjeta {
+      background-color: var(--blanco);
+      border: 1px solid var(--gris-claro);
+      border-top: 3px solid var(--acento);
+      padding: 2rem 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .tarjeta .campo {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tarjeta .valor {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--carbon);
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .tarjeta .valor.destacado {
+      color: var(--acento);
+    }
+
+    /* ============ AVISOS ============ */
+    .aviso {
+      border-left: 4px solid var(--alerta);
+      background-color: var(--alerta-fondo);
+      padding: 1.75rem 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .aviso-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--alerta);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .aviso-titulo::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: var(--alerta);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .aviso p {
+      color: #5a3a12;
+      font-size: 0.98rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .aviso p:last-child {
+      margin-bottom: 0;
+    }
+
+    .aviso ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+      color: #5a3a12;
+    }
+
+    .aviso li {
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    /* ============ AVISO EN SECCIÓN OSCURA ============ */
+    .aviso-oscuro {
+      border-left: 4px solid var(--acento);
+      background-color: rgba(201, 162, 39, 0.08);
+      padding: 1.75rem 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .aviso-oscuro .aviso-titulo {
+      color: var(--acento);
+    }
+
+    .aviso-oscuro .aviso-titulo::before {
+      background-color: var(--acento);
+    }
+
+    .aviso-oscuro p {
+      color: #d6d6d6;
+      font-size: 0.98rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .aviso-oscuro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ============ BLOQUE LEGAL ============ */
+    .bloque-legal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 800px) {
+      .bloque-legal {
+        grid-template-columns: 1fr 1.4fr;
+      }
+    }
+
+    .bloque-legal .lado-izq h3 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .bloque-legal .lado-izq h3 strong {
+      font-weight: 700;
+      color: var(--acento);
+    }
+
+    .bloque-legal .lado-izq .linea {
+      width: 50px;
+      height: 2px;
+      background-color: var(--acento);
+      margin-bottom: 1.5rem;
+    }
+
+    .bloque-legal .lado-der {
+      border-left: 1px solid var(--gris-oscuro);
+      padding-left: 2rem;
+    }
+
+    @media (max-width: 799px) {
+      .bloque-legal .lado-der {
+        border-left: none;
+        border-top: 1px solid var(--gris-oscuro);
+        padding-left: 0;
+        padding-top: 2rem;
+      }
+    }
+
+    .lista-exclusion {
+      list-style: none;
+      padding: 0;
+    }
+
+    .lista-exclusion li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: #d6d6d6;
+      font-size: 0.98rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .lista-exclusion li:last-child {
+      border-bottom: none;
+    }
+
+    .lista-exclusion li::before {
+      content: "—";
+      color: var(--acento);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background-color: var(--negro);
+      color: #8a8a8a;
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201, 162, 39, 0.25);
+    }
+
+    footer .footer-marca {
+      color: var(--blanco);
+      letter-spacing: 0.25em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    footer .footer-marca span {
+      color: var(--acento);
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    footer .footer-separador {
+      width: 40px;
+      height: 1px;
+      background-color: var(--gris-oscuro);
+      margin: 1.75rem auto;
+    }
+
+    footer .footer-final {
+      font-size: 0.78rem;
+      color: #5c5c5c;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 0 1.25rem;
+        height: 62px;
+      }
+
+      .nav {
+        gap: 1.1rem;
+      }
+
+      .nav a {
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+      }
+
+      .marca {
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 4rem;
+        min-height: 70vh;
+      }
+
+      .contenedor {
+        padding: 0 1.25rem;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .aviso,
+      .aviso-oscuro {
+        padding: 1.35rem 1.25rem;
+      }
+
+      .tarjeta {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ BARRA SUPERIOR FIJA ============ -->
+  <header class="topbar">
+    <div class="marca">
+      <span class="punto"></span>
+      ledsc4
+    </div>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="https://ledsc4in.vercel.app/#anunciante">Anunciante</a>
+      <a href="https://ledsc4in.vercel.app/#aviso">Aviso</a>
+      <a href="https://ledsc4in.vercel.app/#legal">Legal</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Presentación">
+    <div class="hero-contenido">
+      <span class="etiqueta">Sitio Informativo</span>
+      <h1>Información del <strong>Anunciante</strong></h1>
+      <p>
+        Espacio de carácter informativo y educativo destinado a presentar
+        los datos de administración y responsable de la campaña, junto con
+        los avisos legales correspondientes.
+      </p>
+      <div class="linea-acento"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN: INFORMACIÓN DEL ANUNCIANTE ============ -->
+  <section id="anunciante" class="seccion-clara">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <span class="num">01 / Datos</span>
+        <h2>Información del <strong>Anunciante</strong></h2>
+        <p class="descripcion">
+          Según la información proporcionada por el responsable de la campaña,
+          se relacionan a continuación los datos de administración asociados.
+        </p>
+      </div>
+
+      <div class="grid-ficha">
+        <article class="tarjeta">
+          <div class="campo">Administración asociada al nombre</div>
+          <div class="valor destacado">ledsc4</div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="campo">Código de administrador</div>
+          <div class="valor">849-323-8293</div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="campo">Responsable</div>
+          <div class="valor">WBEIMAR DAVID GUZMAN VARGAS</div>
+        </article>
+      </div>
+
+      <div class="aviso" style="margin-top: 2.5rem;">
+        <div class="aviso-titulo">Importante</div>
+        <p>
+          Este sitio tiene fines informativos. Cualquier referencia a campañas
+          publicitarias, responsables, agentes o administradores debe ser
+          validada mediante los canales oficiales correspondientes antes de
+          considerarse una certificación o aprobación oficial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN: AVISO IMPORTANTE ============ -->
+  <section id="aviso" class="seccion-oscura">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <span class="num">02 / Aviso</span>
+        <h2>Aviso <strong>importante</strong></h2>
+        <p class="descripcion">
+          Naturaleza, alcance y limitaciones de este sitio.
+        </p>
+      </div>
+
+      <div class="aviso-oscuro">
+        <div class="aviso-titulo">Proyecto educativo sin fines comerciales</div>
+        <p>
+          Este sitio es un proyecto meramente educativo y sin fines comerciales.
+          No vende ni intermedia proyectos, diseños, obras, avalúos ni servicios
+          de arquitectura o construcción.
+        </p>
+        <p>
+          No realiza inspecciones, no emite conceptos técnicos y no realiza
+          diagnósticos médicos.
+        </p>
+        <p>
+          Para intervenciones o decisiones concretas, consulta a un arquitecto,
+          un ingeniero civil o un profesional de la salud acreditado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN: ALCANCE Y EXCLUSIONES ============ -->
+  <section id="legal" class="seccion-gris">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <span class="num">03 / Alcance</span>
+        <h2>Alcance y <strong>exclusiones</strong></h2>
+      </div>
+
+      <div class="bloque-legal">
+        <div class="lado-izq">
+          <h3>Un sitio <strong>estrictamente</strong> informativo y educativo</h3>
+          <div class="linea"></div>
+          <p style="color: var(--gris-medio); font-size: 0.95rem;">
+            El contenido aquí publicado no constituye asesoría profesional,
+            certificación, aprobación oficial ni oferta comercial de ningún tipo.
+          </p>
+        </div>
+
+        <div class="lado-der">
+          <ul class="lista-exclusion">
+            <li>No vende ni intermedia proyectos, diseños, obras ni avalúos.</li>
+            <li>No presta servicios de arquitectura ni de construcción.</li>
+            <li>No realiza inspecciones técnicas de ningún tipo.</li>
+            <li>No emite conceptos técnicos ni diagnósticos médicos.</li>
+            <li>No contiene direcciones, teléfonos, correos ni enlaces externos.</li>
+            <li>No representa a ninguna entidad oficial ni privada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-marca">ledsc4<span>.</span></div>
+    <p>
+      Este sitio no incluye direcciones ni sitios web de contacto.
+    </p>
+    <p>
+      La información aquí presentada debe ser validada mediante los canales
+      oficiales correspondientes antes de considerarse una certificación o
+      aprobación oficial.
+    </p>
+    <div class="footer-separador"></div>
+    <p class="footer-final">
+      Proyecto meramente educativo · Sin fines comerciales · Información sujeta a validación oficial
+    </p>
+  </footer>
+
+
+</body></html>
